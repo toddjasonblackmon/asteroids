@@ -1,0 +1,30 @@
+
+from circleshape import CircleShape
+from constants import PLAYER_RADIUS, LINE_WIDTH
+import pygame
+
+_draw_hitbox = False
+
+class Player(CircleShape):
+    def __init__(self, x, y):
+        super().__init__(x, y, PLAYER_RADIUS)
+        self.rotation = 0
+
+    def triangle(self):
+        forward = pygame.Vector2(0, 1).rotate(self.rotation)
+        right = pygame.Vector2(0, 1).rotate(self.rotation + 90) * self.radius / 1.5
+        a = self.position + forward * self.radius
+        b = self.position - forward * self.radius - right
+        c = self.position - forward * self.radius + right
+
+        return [a, b, c]
+
+    def draw(self, screen):
+        if _draw_hitbox:
+            pygame.draw.circle(screen, "red", self.position, self.radius)
+        pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
+
+    def update(self, dt):
+        # must override
+        pass
+
